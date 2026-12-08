@@ -93,4 +93,11 @@ function nexlanceApiPlugin() {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), nexlanceApiPlugin()],
+  test: {
+    environment: 'jsdom',
+    globals: true,
+    setupFiles: ['./src/test/setup.js'],
+    include: ['src/test/**/*.{test,spec}.{js,jsx}'],
+    exclude: ['e2e/**', 'node_modules/**', 'dist/**'],
+  },
 })
