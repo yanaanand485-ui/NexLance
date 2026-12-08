@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 
 export const ProjectDiscovery = () => {
@@ -14,15 +14,21 @@ export const ProjectDiscovery = () => {
   } = useApp();
 
   const [searchTerm, setSearchTerm] = useState('');
+  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
+
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedSearchTerm(searchTerm), 300);
+    return () => clearTimeout(timer);
+  }, [searchTerm]);
 
   const categories = ['all', 'Web Development', 'Frontend Engineering', 'Backend & Systems', 'AI & Web Apps'];
 
   const hasNoSkills = role === 'freelancer' && (!freelancerProfile?.skills || freelancerProfile.skills.length === 0);
 
   const filteredProjects = activeProjectsList.filter(p => {
-    if (searchTerm.trim()) {
-      const q = searchTerm.toLowerCase();
+    if (debouncedSearchTerm.trim()) {
+      const q = debouncedSearchTerm.toLowerCase();
       const matchTitle = p.title.toLowerCase().includes(q);
       const matchDesc = p.description.toLowerCase().includes(q);
       const matchSkills = p.requiredSkills.some(s => s.toLowerCase().includes(q));

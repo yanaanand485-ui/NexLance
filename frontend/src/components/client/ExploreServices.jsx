@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Search, CheckCircle2, X } from 'lucide-react';
 import { SERVICES } from '../../data/mockData';
 
@@ -26,12 +26,18 @@ const styles = {
 
 export const ExploreServices = () => {
   const [search, setSearch] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [category, setCategory] = useState('all');
   const [active, setActive] = useState(null);
 
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedSearch(search), 300);
+    return () => clearTimeout(timer);
+  }, [search]);
+
   const services = SERVICES.filter(s =>
     (category === 'all' || s.category === category) &&
-    [s.title, s.tagline, s.category].join(' ').toLowerCase().includes(search.trim().toLowerCase())
+    [s.title, s.tagline, s.category].join(' ').toLowerCase().includes(debouncedSearch.trim().toLowerCase())
   );
 
   const close = () => setActive(null);

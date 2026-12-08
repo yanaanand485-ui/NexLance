@@ -24,6 +24,7 @@ export const FindTalent = () => {
   const [error, setError] = useState(null);
 
   const [search, setSearch] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [skill, setSkill] = useState('all');
   const [minScore, setMinScore] = useState(70);
   const [active, setActive] = useState(null);
@@ -51,8 +52,13 @@ export const FindTalent = () => {
     fetchUsers();
   }, []);
 
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedSearch(search), 300);
+    return () => clearTimeout(timer);
+  }, [search]);
+
   const filteredUsers = users.filter((u) => {
-    const q = search.trim().toLowerCase();
+    const q = debouncedSearch.trim().toLowerCase();
     const matchesSearch = !q || [
       u.name,
       u.email,
