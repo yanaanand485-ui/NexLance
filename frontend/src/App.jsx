@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AppProvider, useApp } from './context/AppContext';
 import { Navbar } from './components/common/Navbar';
@@ -6,22 +6,21 @@ import { Footer } from './components/common/Footer';
 import { Sidebar } from './components/common/Sidebar';
 import { AuthModal } from './components/common/AuthModal';
 import { SkillSelectionModal } from './components/common/SkillSelectionModal';
-// Pages & Views
-import { LandingPage } from './pages/LandingPage';
-import { ProjectDiscovery } from './components/marketplace/ProjectDiscovery';
-import { ProjectDetail } from './components/marketplace/ProjectDetail';
-
-import { FreelancerDashboard } from './components/freelancer/FreelancerDashboard';
-import { FreelancerServices } from './components/freelancer/FreelancerServices';
 import { ServiceModal } from './components/freelancer/ServiceModal';
-import { SkillVerification } from './components/freelancer/SkillVerification';
-import { CareerScoreDetail } from './components/freelancer/CareerScoreDetail';
 
-// Client Platform (All imported directly from ./components/client/)
-import { ClientDashboard } from './components/client/ClientDashboard';
-import { FindTalent } from './components/client/FindTalent';
-import { MyProjects } from './components/client/MyProjects';
-import { ExploreServices } from './components/client/ExploreServices';
+const LandingPage = lazy(() => import('./pages/LandingPage').then((m) => ({ default: m.LandingPage })));
+const ProjectDiscovery = lazy(() => import('./components/marketplace/ProjectDiscovery').then((m) => ({ default: m.ProjectDiscovery })));
+const ProjectDetail = lazy(() => import('./components/marketplace/ProjectDetail').then((m) => ({ default: m.ProjectDetail })));
+
+const FreelancerDashboard = lazy(() => import('./components/freelancer/FreelancerDashboard').then((m) => ({ default: m.FreelancerDashboard })));
+const FreelancerServices = lazy(() => import('./components/freelancer/FreelancerServices').then((m) => ({ default: m.FreelancerServices })));
+const SkillVerification = lazy(() => import('./components/freelancer/SkillVerification').then((m) => ({ default: m.SkillVerification })));
+const CareerScoreDetail = lazy(() => import('./components/freelancer/CareerScoreDetail').then((m) => ({ default: m.CareerScoreDetail })));
+
+const ClientDashboard = lazy(() => import('./components/client/ClientDashboard').then((m) => ({ default: m.ClientDashboard })));
+const FindTalent = lazy(() => import('./components/client/FindTalent').then((m) => ({ default: m.FindTalent })));
+const MyProjects = lazy(() => import('./components/client/MyProjects').then((m) => ({ default: m.MyProjects })));
+const ExploreServices = lazy(() => import('./components/client/ExploreServices').then((m) => ({ default: m.ExploreServices })));
 
 import './styles/components.css';
 
@@ -45,7 +44,8 @@ const MainRouter = () => {
     <div className="app-container">
       <Navbar />
       <div style={{ flex: 1 }}>
-        <Routes>
+        <Suspense fallback={<div style={{ padding: '3rem', textAlign: 'center', color: '#64748B' }}>Loading...</div>}>
+          <Routes>
           {/* Public / Landing Route */}
           <Route
             path="/"
@@ -108,7 +108,8 @@ const MainRouter = () => {
 
           {/* Fallback route */}
           <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+          </Routes>
+        </Suspense>
       </div>
       {showFooter && <Footer />}
       <AuthModal />
