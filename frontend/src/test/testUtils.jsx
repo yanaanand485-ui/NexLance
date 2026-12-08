@@ -1,8 +1,10 @@
 import React from 'react';
 import { render } from '@testing-library/react';
+import { Provider } from 'react-redux';
 import { MemoryRouter } from 'react-router-dom';
 import { AppProvider } from '../context/AppContext';
 import { DEFAULT_USERS } from '../utils/storage';
+import { createAppStore } from '../store';
 
 const USERS_KEY = 'nexlance_registered_users';
 const SESSION_KEY = 'nexlance_active_user';
@@ -27,9 +29,9 @@ export const getDemoFreelancerUser = () =>
   DEFAULT_USERS.find((u) => u.email === 'sarah@nexlance.dev' && u.role === 'freelancer');
 
 /**
- * Renders a component or full App inside MemoryRouter and AppProvider.
- * Seeds registered users and optional active session before mount so AppProvider
- * initializes with the desired role and route.
+ * Renders a component or full App inside a fresh Redux Store, MemoryRouter, and AppProvider.
+ * Seeds registered users and optional active session before creating the store so
+ * authSlice initializes with the exact test session.
  */
 export const renderWithProviders = (
   ui,
@@ -37,6 +39,8 @@ export const renderWithProviders = (
     route = '/',
     activeUser = null,
     users = DEFAULT_USERS,
+    preloadedState,
+    store: providedStore,
     ...renderOptions
   } = {}
 ) => {
@@ -47,11 +51,18 @@ export const renderWithProviders = (
     sessionStorage.removeItem(SESSION_KEY);
   }
 
+  const store = providedStore || createAppStore(preloadedState);
+
   const Wrapper = ({ children }) => (
-    <MemoryRouter initialEntries={[route]}>
-      <AppProvider>{children}</AppProvider>
-    </MemoryRouter>
+    <Provider store={store}>
+      <MemoryRouter initialEntries={[route]}>
+        <AppProvider>{children}</AppProvider>
+      </MemoryRouter>
+    </Provider>
   );
 
-  return render(ui, { wrapper: Wrapper, ...renderOptions });
+  return {
+    store,
+    ...render(ui, { wrapper: Wrapper, ...renderOptions })
+  };
 };

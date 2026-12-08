@@ -87,8 +87,7 @@ export const AuthModal = () => {
     authRoleChoice,
     setAuthRoleChoice,
     registerUser,
-    loginUser,
-    currentUserAccount
+    loginUser
   } = useApp();
 
   // Form State - clean and ready for user input

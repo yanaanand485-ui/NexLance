@@ -6,7 +6,6 @@ export const Sidebar = () => {
     role,
     currentView,
     navigateTo,
-    goToDashboard,
     logout,
     freelancerProfile,
     clientProfile

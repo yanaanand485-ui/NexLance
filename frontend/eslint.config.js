@@ -23,7 +23,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['src/test/**/*.{js,jsx}', 'e2e/**/*.{js,jsx}'],
+    files: ['src/test/**/*.{js,jsx}', 'e2e/**/*.{js,jsx}', 'playwright.config.js'],
     languageOptions: {
       globals: {
         ...globals.browser,

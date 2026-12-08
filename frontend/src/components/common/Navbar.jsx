@@ -20,8 +20,7 @@ export const Navbar = () => {
     clientProfile,
     setIsAuthModalOpen,
     setAuthMode,
-    setAuthRoleChoice,
-    showToast
+    setAuthRoleChoice
   } = useApp();
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
