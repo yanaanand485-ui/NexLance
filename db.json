@@ -1,0 +1,350 @@
+{
+  "projects": [
+    {
+      "id": "proj-101",
+      "title": "React E-Commerce Platform Architecture",
+      "badge": "Enterprise",
+      "client": {
+        "name": "Meridian Commerce Inc.",
+        "avatar": "https://images.unsplash.com/photo-1560179707-f14e90ef3623?w=100&auto=format&fit=crop&q=80",
+        "rating": 4.95,
+        "spent": "₹45 Lakh ($55K+)",
+        "verifiedPayment": true,
+        "country": "United States"
+      },
+      "budget": "₹1,20,000 – ₹1,80,000 ($1,500 – $2,200)",
+      "budgetType": "Fixed Price",
+      "deadline": "3 weeks",
+      "deadlineDate": "Oct 15, 2026",
+      "experienceLevel": "Senior / Expert",
+      "category": "Web Development",
+      "matchScore": 96,
+      "requiredSkills": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Stripe",
+        "Tailwind CSS"
+      ],
+      "verifiedSkillsRequired": [
+        "React",
+        "TypeScript"
+      ],
+      "applicantsCount": 14,
+      "description": "We are re-architecting our global multi-brand retail storefront from legacy PHP to an ultra-fast Next.js 14 App Router platform with Stripe checkout, live inventory counters, and sub-100ms search capabilities.",
+      "postedAgo": "2 hours ago",
+      "status": "Open"
+    },
+    {
+      "id": "proj-102",
+      "title": "Internal Dashboard Migration (Angular → React)",
+      "badge": "Series B",
+      "client": {
+        "name": "NexGen Logistics AI",
+        "avatar": "https://images.unsplash.com/photo-1572021335469-31706a17aaef?w=100&auto=format&fit=crop&q=80",
+        "rating": 4.88,
+        "spent": "₹28 Lakh ($34K+)",
+        "verifiedPayment": true,
+        "country": "Germany"
+      },
+      "budget": "₹1,80,000 – ₹2,50,000 ($2,200 – $3,000)",
+      "budgetType": "Fixed Price",
+      "deadline": "4 weeks",
+      "deadlineDate": "Oct 28, 2026",
+      "experienceLevel": "Senior",
+      "category": "Frontend Engineering",
+      "matchScore": 88,
+      "requiredSkills": [
+        "React",
+        "TypeScript",
+        "Jest",
+        "Redux Toolkit",
+        "TanStack Table"
+      ],
+      "verifiedSkillsRequired": [
+        "React",
+        "TypeScript"
+      ],
+      "applicantsCount": 9,
+      "description": "Migrating our fleet dispatching and telemetry console from AngularJS to modern React 19 + TypeScript with virtualized data grids and WebSocket tracking.",
+      "postedAgo": "5 hours ago",
+      "status": "Open"
+    },
+    {
+      "id": "proj-103",
+      "title": "Real-Time Financial Analytics & Streaming API",
+      "badge": "Fintech",
+      "client": {
+        "name": "QuantVantage Alpha",
+        "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop&q=80",
+        "rating": 5,
+        "spent": "₹65 Lakh ($80K+)",
+        "verifiedPayment": true,
+        "country": "Singapore"
+      },
+      "budget": "₹2,40,000 – ₹3,20,000 ($3,000 – $4,000)",
+      "budgetType": "Fixed Price",
+      "deadline": "5 weeks",
+      "deadlineDate": "Nov 10, 2026",
+      "experienceLevel": "Expert",
+      "category": "Backend & Systems",
+      "matchScore": 82,
+      "requiredSkills": [
+        "Node.js",
+        "Redis",
+        "GraphQL",
+        "WebSockets",
+        "TimescaleDB"
+      ],
+      "verifiedSkillsRequired": [
+        "Node.js"
+      ],
+      "applicantsCount": 19,
+      "description": "Build a high-throughput Node.js microservice architecture for real-time market order book data streaming and aggregated candlestick calculations.",
+      "postedAgo": "1 day ago",
+      "status": "Open"
+    },
+    {
+      "id": "proj-104",
+      "title": "AI Customer Copilot Interactive Chat UI",
+      "badge": "AI Startup",
+      "client": {
+        "name": "SynapseAI Labs",
+        "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&auto=format&fit=crop&q=80",
+        "rating": 4.92,
+        "spent": "₹18 Lakh ($22K+)",
+        "verifiedPayment": true,
+        "country": "United States"
+      },
+      "budget": "₹90,000 – ₹1,40,000 ($1,100 – $1,700)",
+      "budgetType": "Fixed Price",
+      "deadline": "2 weeks",
+      "deadlineDate": "Oct 5, 2026",
+      "experienceLevel": "Intermediate to Senior",
+      "category": "AI & Web Apps",
+      "matchScore": 94,
+      "requiredSkills": [
+        "React",
+        "Tailwind CSS",
+        "SSE Streaming",
+        "Markdown Rendering",
+        "Framer Motion"
+      ],
+      "verifiedSkillsRequired": [
+        "React",
+        "JavaScript (ES6+)"
+      ],
+      "applicantsCount": 23,
+      "description": "Create an ultra-slick, ChatGPT/Claude grade conversational interface with streaming markdown, code block syntax highlighting, inline tool action widgets, and smooth micro-animations.",
+      "postedAgo": "1 day ago",
+      "status": "Open"
+    }
+  ],
+  "freelancers": [
+    {
+      "id": "fl-sarah-01",
+      "name": "Sarah Jenkins",
+      "title": "Full Stack Developer",
+      "email": "sarah@nexlance.dev",
+      "location": "New York, NY (Remote)",
+      "careerScore": 95,
+      "rating": 4.96,
+      "reviewsCount": 45,
+      "projectsCompleted": 48,
+      "hourlyRate": "₹6,400/hr ($85/hr)",
+      "rawRate": 85,
+      "available": true,
+      "experienceLevel": "Senior / Expert",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "JavaScript (ES6+)"
+      ],
+      "verifiedSkills": [
+        {
+          "id": "react",
+          "name": "React",
+          "score": 95,
+          "status": "verified"
+        },
+        {
+          "id": "typescript",
+          "name": "TypeScript",
+          "score": 96,
+          "status": "verified"
+        },
+        {
+          "id": "nodejs",
+          "name": "Node.js",
+          "score": 92,
+          "status": "verified"
+        },
+        {
+          "id": "javascript",
+          "name": "JavaScript (ES6+)",
+          "score": 95,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "fl-alex-01",
+      "name": "Alex Rivera",
+      "title": "Senior Full-Stack React & Node.js Engineer",
+      "location": "San Francisco, USA",
+      "careerScore": 91,
+      "rating": 4.92,
+      "reviewsCount": 38,
+      "projectsCompleted": 42,
+      "hourlyRate": "₹5,500/hr ($75/hr)",
+      "rawRate": 75,
+      "available": true,
+      "matchScore": 98,
+      "topSkills": [
+        {
+          "name": "React",
+          "verified": true,
+          "score": 91
+        },
+        {
+          "name": "TypeScript",
+          "verified": true,
+          "score": 94
+        },
+        {
+          "name": "Node.js",
+          "verified": true,
+          "score": 86
+        }
+      ],
+      "tags": [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "Node.js",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "id": "fl-priya-02",
+      "name": "Priya Sharma",
+      "title": "Principal Product Designer & Design Systems Lead",
+      "location": "Bengaluru, India",
+      "careerScore": 94,
+      "rating": 4.98,
+      "reviewsCount": 49,
+      "projectsCompleted": 54,
+      "hourlyRate": "₹6,000/hr ($85/hr)",
+      "rawRate": 85,
+      "available": true,
+      "matchScore": 95,
+      "topSkills": [
+        {
+          "name": "UI/UX Design",
+          "verified": true,
+          "score": 96
+        },
+        {
+          "name": "Figma",
+          "verified": true,
+          "score": 97
+        },
+        {
+          "name": "Design Systems",
+          "verified": true,
+          "score": 94
+        }
+      ],
+      "tags": [
+        "UI/UX Design",
+        "Figma",
+        "Design Systems",
+        "Prototyping"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "id": "srv-sarah-01",
+      "title": "Full-Stack Web Application (React & Node.js)",
+      "category": "Web Development",
+      "freelancerId": "fl-sarah-01",
+      "price": "₹45,000 ($550)",
+      "startingPrice": "₹45,000 ($550)",
+      "deliveryTime": "7 Days",
+      "deliveryDays": 7,
+      "rating": 4.96,
+      "reviewsCount": 24,
+      "description": "Complete full-stack web application with responsive UI, clean API, and secure authentication."
+    },
+    {
+      "id": "srv-sarah-02",
+      "title": "Backend API & Microservices",
+      "category": "Backend Development",
+      "freelancerId": "fl-sarah-01",
+      "price": "₹38,000 ($460)",
+      "startingPrice": "₹38,000 ($460)",
+      "deliveryTime": "5 Days",
+      "deliveryDays": 5,
+      "rating": 4.92,
+      "reviewsCount": 18,
+      "description": "High-performance REST / GraphQL APIs built with Node.js and PostgreSQL database."
+    },
+    {
+      "id": "srv-ai-01",
+      "title": "Production RAG Pipeline & Multi-Modal AI Agent Architecture",
+      "category": "AI & Machine Learning",
+      "tagline": "High-accuracy vector retrieval, semantic caching, and autonomous LangChain/LlamaIndex agents.",
+      "startingPrice": "₹32,000 ($390)",
+      "rawStartingPrice": 390,
+      "deliveryDays": 7,
+      "rating": 4.96,
+      "reviewsCount": 32,
+      "verifiedSkills": [
+        "LangChain / RAG",
+        "Python",
+        "Vector DBs",
+        "OpenAI"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "id": "fl-sarah-01",
+      "name": "Sarah Jenkins",
+      "email": "sarah@nexlance.dev",
+      "role": "freelancer",
+      "createdAt": "2024-01-10T00:00:00.000Z"
+    },
+    {
+      "id": "cl-meridian-01",
+      "name": "Sarah Jenkins",
+      "email": "sarah@meridian.com",
+      "role": "client",
+      "companyName": "Meridian Retail Global",
+      "createdAt": "2024-02-01T00:00:00.000Z"
+    },
+    {
+      "id": "cl-nexlance-01",
+      "name": "Client Account",
+      "email": "client@nexlance.dev",
+      "role": "client",
+      "companyName": "NexLance Enterprise Client",
+      "createdAt": "2024-02-10T00:00:00.000Z"
+    }
+  ],
+  "applications": [
+    {
+      "id": "app-101",
+      "projectId": "proj-101",
+      "freelancerId": "fl-sarah-01",
+      "proposedBudget": "₹1,50,000",
+      "deliveryTime": "3 weeks",
+      "coverLetter": "Delivered multiple Next.js and Stripe commerce platforms with 99/100 Core Web Vitals.",
+      "status": "Submitted",
+      "createdAt": "2026-10-01T10:00:00.000Z"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

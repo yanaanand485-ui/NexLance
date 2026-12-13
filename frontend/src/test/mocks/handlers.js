@@ -81,6 +81,45 @@ export const mockDummyUsers = [
 ];
 
 export const handlers = [
+  http.get('http://localhost:3002/projects', () => {
+    return HttpResponse.json(mockProjectsStore, { status: 200 });
+  }),
+
+  http.post('http://localhost:3002/projects', async ({ request }) => {
+    const data = await request.json();
+    const created = {
+      id: data.id || `proj-${Date.now()}`,
+      applicantsCount: 0,
+      postedAgo: 'Just now',
+      status: 'Open',
+      matchScore: 95,
+      ...data,
+    };
+    mockProjectsStore = [created, ...mockProjectsStore];
+    return HttpResponse.json(created, { status: 201 });
+  }),
+
+  http.get('http://localhost:3002/freelancers', () => {
+    return HttpResponse.json(FREELANCERS, { status: 200 });
+  }),
+
+  http.get('http://localhost:3002/services', () => {
+    return HttpResponse.json(SERVICES, { status: 200 });
+  }),
+
+  http.get('http://localhost:3002/users', () => {
+    return HttpResponse.json([], { status: 200 });
+  }),
+
+  http.get('http://localhost:3002/applications', () => {
+    return HttpResponse.json([], { status: 200 });
+  }),
+
+  http.post('http://localhost:3002/applications', async ({ request }) => {
+    const data = await request.json();
+    return HttpResponse.json({ id: `app-${Date.now()}`, ...data }, { status: 201 });
+  }),
+
   http.get('*/api/projects', () => {
     return HttpResponse.json(mockProjectsStore, { status: 200 });
   }),

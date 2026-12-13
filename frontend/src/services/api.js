@@ -1,43 +1,62 @@
 /**
  * NexLance API Service Layer
- * 
- * Handles all REST API requests, live external API fetching (DummyJSON / Google public data),
- * and dynamic project creation over HTTP.
+ *
+ * Connects to JSON Server (http://localhost:3002) as the primary REST API backend,
+ * falling back seamlessly to Vite's /api middleware and local mockData when offline.
+ * Also fetches live external data from DummyJSON.
  */
 
-import { PROJECTS } from '../data/mockData';
+import { PROJECTS, FREELANCERS, SERVICES } from '../data/mockData';
+import { DUMMY_JSON_USERS_URL, transformDummyUser } from './dummyJsonApi';
 
+const JSON_SERVER_URL = import.meta.env.VITE_JSON_SERVER_URL || 'http://localhost:3002';
 const API_BASE_URL = '/api';
 const EXTERNAL_API_URL = 'https://dummyjson.com/posts?limit=3';
 
+async function fetchJsonWithFallback(resourcePath, fallbackData) {
+  // 1. Try JSON Server (http://localhost:3002/<resource>)
+  try {
+    const jsonServerRes = await fetch(`${JSON_SERVER_URL}/${resourcePath}`, {
+      method: 'GET',
+      cache: 'no-store',
+      headers: { Accept: 'application/json' }
+    });
+    if (jsonServerRes.ok) {
+      return await jsonServerRes.json();
+    }
+  } catch (err) {
+    console.warn(`JSON Server /${resourcePath} unavailable, trying Vite API:`, err.message);
+  }
+
+  // 2. Fallback to Vite built-in /api/<resource>
+  try {
+    const response = await fetch(`${API_BASE_URL}/${resourcePath}`, {
+      method: 'GET',
+      headers: { Accept: 'application/json' }
+    });
+    if (response.ok) {
+      return await response.json();
+    }
+  } catch (err) {
+    console.warn(`NexLance API /api/${resourcePath} unavailable, using fallback data:`, err.message);
+  }
+
+  // 3. Final offline fallback to local mockData
+  return fallbackData;
+}
+
 export const api = {
   /**
-   * Fetches projects from the REST API endpoint and enriches with live public API data
+   * Fetches projects from JSON Server (/projects) with fallback & enriches with live public API data
    */
   async getProjects() {
-    let internalProjects;
+    const internalProjects = await fetchJsonWithFallback('projects', PROJECTS);
 
-    // 1. Fetch from our REST API endpoint (/api/projects)
-    try {
-      const response = await fetch(`${API_BASE_URL}/projects`, {
-        method: 'GET',
-        headers: { 'Accept': 'application/json' }
-      });
-      if (response.ok) {
-        internalProjects = await response.json();
-      } else {
-        internalProjects = PROJECTS;
-      }
-    } catch (err) {
-      console.warn('NexLance API /api/projects unavailable, using fallback data:', err.message);
-      internalProjects = PROJECTS;
-    }
-
-    // 2. Fetch live public external data from DummyJSON / Google Public API
+    // Fetch live public external data from DummyJSON
     let externalProjects = [];
     try {
       const extResponse = await fetch(EXTERNAL_API_URL, {
-        headers: { 'Accept': 'application/json' }
+        headers: { Accept: 'application/json' }
       });
       if (extResponse.ok) {
         const extData = await extResponse.json();
@@ -45,8 +64,8 @@ export const api = {
 
         externalProjects = posts.map((post) => {
           const tags = post.tags && post.tags.length > 0 ? post.tags : ['React', 'JavaScript', 'FullStack'];
-          const skillList = tags.map(t => t.charAt(0).toUpperCase() + t.slice(1));
-          
+          const skillList = tags.map((t) => t.charAt(0).toUpperCase() + t.slice(1));
+
           return {
             id: `ext-api-${post.id}`,
             title: post.title.length > 55 ? `${post.title.slice(0, 55)}...` : post.title,
@@ -90,20 +109,37 @@ export const api = {
       console.warn('External public API fetch skipped:', extErr.message);
     }
 
-    // Combine internal projects + live external public API projects
     return [...internalProjects, ...externalProjects];
   },
 
   /**
-   * Posts a new project via HTTP POST to /api/projects
+   * Posts a new project via HTTP POST to JSON Server (/projects), falling back to /api/projects
    */
   async createProject(projectData) {
+    try {
+      const jsonServerRes = await fetch(`${JSON_SERVER_URL}/projects`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify(projectData)
+      });
+
+      if (jsonServerRes.ok) {
+        const created = await jsonServerRes.json();
+        return created.project || created || projectData;
+      }
+    } catch (err) {
+      console.warn('POST JSON Server /projects failed, trying Vite API:', err.message);
+    }
+
     try {
       const response = await fetch(`${API_BASE_URL}/projects`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Accept': 'application/json'
+          Accept: 'application/json'
         },
         body: JSON.stringify(projectData)
       });
@@ -116,7 +152,6 @@ export const api = {
       console.warn('POST /api/projects failed, processing locally:', err.message);
     }
 
-    // Fallback if network or server is offline
     return {
       id: `proj-${Date.now()}`,
       applicantsCount: 0,
@@ -124,6 +159,76 @@ export const api = {
       status: 'Open',
       ...projectData
     };
+  },
+
+  /**
+   * Fetches freelancers from JSON Server (/freelancers) with fallback
+   */
+  async getFreelancers() {
+    return fetchJsonWithFallback('freelancers', FREELANCERS);
+  },
+
+  /**
+   * Fetches marketplace services from JSON Server (/services) with fallback
+   */
+  async getServices() {
+    return fetchJsonWithFallback('services', SERVICES);
+  },
+
+  /**
+   * Fetches project applications from JSON Server (/applications)
+   */
+  async getApplications() {
+    return fetchJsonWithFallback('applications', []);
+  },
+
+  /**
+   * Fetches registered/demo users from JSON Server (/users)
+   */
+  async getUsers() {
+    return fetchJsonWithFallback('users', []);
+  },
+
+  /**
+   * Submits a project application to JSON Server (/applications)
+   */
+  async createApplication(applicationData) {
+    try {
+      const response = await fetch(`${JSON_SERVER_URL}/applications`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify(applicationData)
+      });
+      if (response.ok) {
+        return await response.json();
+      }
+    } catch (err) {
+      console.warn('POST JSON Server /applications skipped:', err.message);
+    }
+    return applicationData;
+  },
+
+  /**
+   * Fetches DummyJSON users using .then() / .catch()
+   */
+  getDummyJsonUsers() {
+    return fetch(DUMMY_JSON_USERS_URL)
+      .then((res) => {
+        if (!res.ok) throw new Error(`Failed to load users: ${res.status}`);
+        return res.json();
+      })
+      .then((data) => ({
+        success: true,
+        users: (data.users || []).map(transformDummyUser)
+      }))
+      .catch((err) => {
+        console.error('API Error:', err);
+        return { success: false, error: err.message, users: [] };
+      });
   }
 };
 
+export { DUMMY_JSON_USERS_URL, transformDummyUser } from './dummyJsonApi';

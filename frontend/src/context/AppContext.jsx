@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useCallback, useMemo } fro
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { PROJECTS, NEW_FREELANCER } from '../data/mockData';
+import { api } from '../services/api';
 import {
   DEFAULT_USERS,
   getStoredUsers,
@@ -408,11 +409,18 @@ export const AppProvider = ({ children }) => {
   );
 
   const submitProposal = useCallback(
-    (projectId) => {
+    (projectId, proposalData = {}) => {
       dispatch(addAppliedProjectId(projectId));
+      api.createApplication({
+        projectId,
+        freelancerId: freelancerProfile?.id || currentUserAccount?.id || 'fl-guest',
+        ...proposalData,
+        status: 'Submitted',
+        createdAt: new Date().toISOString()
+      });
       showToast('Proposal submitted successfully!', 'success');
     },
-    [dispatch, showToast]
+    [dispatch, freelancerProfile?.id, currentUserAccount?.id, showToast]
   );
 
   const addNewProject = useCallback(
