@@ -60,9 +60,6 @@ const authSlice = createSlice({
       state.role = 'public';
       state.freelancerProfile = NEW_FREELANCER;
     },
-    setRoleState: (state, action) => {
-      state.role = action.payload;
-    },
     setCurrentUserAccountState: (state, action) => {
       state.currentUserAccount = action.payload;
     },
@@ -78,7 +75,6 @@ const authSlice = createSlice({
 export const {
   setAuthSession,
   clearAuthSession,
-  setRoleState,
   setCurrentUserAccountState,
   setFreelancerProfileState,
   setClientProfileState

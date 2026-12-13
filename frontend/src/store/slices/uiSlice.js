@@ -31,15 +31,6 @@ const uiSlice = createSlice({
     setSkillModalOnboarding: (state, action) => {
       state.isSkillModalOnboarding = action.payload;
     },
-    setServiceModalOpen: (state, action) => {
-      state.isServiceModalOpen = action.payload;
-    },
-    setServiceModalMode: (state, action) => {
-      state.serviceModalMode = action.payload;
-    },
-    setSelectedServiceToEdit: (state, action) => {
-      state.selectedServiceToEdit = action.payload;
-    },
     openAddService: (state) => {
       state.serviceModalMode = 'add';
       state.selectedServiceToEdit = null;
@@ -69,9 +60,6 @@ export const {
   setAuthRoleChoiceState,
   setSkillModalOpen,
   setSkillModalOnboarding,
-  setServiceModalOpen,
-  setServiceModalMode,
-  setSelectedServiceToEdit,
   openAddService,
   openEditService,
   closeService,

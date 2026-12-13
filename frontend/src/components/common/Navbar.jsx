@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
 import {
   ChevronDown,
-  LogOut,
-  Menu,
-  X
+  LogOut
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
@@ -23,7 +21,6 @@ export const Navbar = () => {
     setAuthRoleChoice
   } = useApp();
 
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
 
   // Derived user details to keep JSX clean and beginner-friendly
@@ -41,14 +38,13 @@ export const Navbar = () => {
     setAuthMode(mode);
     setAuthRoleChoice(chosenRole);
     setIsAuthModalOpen(true);
-    setIsMobileMenuOpen(false);
   };
 
   // Navigation items for public landing page
   const publicNavLinks = [
     {
       label: 'Find Talent',
-      active: currentView === 'talent-discovery',
+      active: false,
       onClick: handleFindTalent
     },
     {
@@ -229,15 +225,6 @@ export const Navbar = () => {
               )}
             </div>
           )}
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            style={{ display: 'none', padding: '0.4rem', color: '#475569' }}
-            className="mobile-burger-btn"
-          >
-            {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
         </div>
       </div>
     </header>

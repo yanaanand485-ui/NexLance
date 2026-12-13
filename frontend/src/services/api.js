@@ -5,8 +5,7 @@
  * and dynamic project creation over HTTP.
  */
 
-import { PROJECTS, FREELANCERS, SERVICES } from '../data/mockData';
-import { fetchDummyJsonUsers } from './dummyJsonApi';
+import { PROJECTS } from '../data/mockData';
 
 const API_BASE_URL = '/api';
 const EXTERNAL_API_URL = 'https://dummyjson.com/posts?limit=3';
@@ -125,50 +124,6 @@ export const api = {
       status: 'Open',
       ...projectData
     };
-  },
-
-  /**
-   * Fetches freelancers from /api/freelancers
-   */
-  async getFreelancers() {
-    try {
-      const response = await fetch(`${API_BASE_URL}/freelancers`);
-      if (response.ok) {
-        return await response.json();
-      }
-    } catch (err) {
-      console.warn('GET /api/freelancers fallback:', err.message);
-    }
-    return FREELANCERS;
-  },
-
-  /**
-   * Fetches marketplace services from /api/services
-   */
-  async getServices() {
-    try {
-      const response = await fetch(`${API_BASE_URL}/services`);
-      if (response.ok) {
-        return await response.json();
-      }
-    } catch (err) {
-      console.warn('GET /api/services fallback:', err.message);
-    }
-    return SERVICES;
-  },
-
-  /**
-   * Fetches DummyJSON users using .then() / .catch() / .finally() (no async/await)
-   */
-  getDummyJsonUsers() {
-    return fetchDummyJsonUsers();
   }
 };
-
-export {
-  DUMMY_JSON_USERS_URL,
-  transformDummyUser,
-  fetchDummyJsonUsers,
-  useDummyJsonUsers
-} from './dummyJsonApi';
 

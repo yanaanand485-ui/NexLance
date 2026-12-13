@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { PROJECTS, FREELANCERS, SERVICES } from './src/data/mockData.js'
+import { PROJECTS } from './src/data/mockData.js'
 
 // In-memory API database store
 let projectsStore = [...PROJECTS];
@@ -10,9 +10,6 @@ let projectsStore = [...PROJECTS];
  * Handles REST API endpoints directly in Vite dev server:
  * - GET /api/projects
  * - POST /api/projects
- * - GET /api/freelancers
- * - GET /api/services
- * - GET /api/health
  */
 function nexlanceApiPlugin() {
   return {
@@ -56,32 +53,6 @@ function nexlanceApiPlugin() {
             });
             return;
           }
-        }
-
-        // 2. Freelancers API
-        if (pathname === '/api/freelancers' && req.method === 'GET') {
-          res.setHeader('Content-Type', 'application/json');
-          res.statusCode = 200;
-          return res.end(JSON.stringify(FREELANCERS));
-        }
-
-        // 3. Services API
-        if (pathname === '/api/services' && req.method === 'GET') {
-          res.setHeader('Content-Type', 'application/json');
-          res.statusCode = 200;
-          return res.end(JSON.stringify(SERVICES));
-        }
-
-        // 4. API Health Check
-        if (pathname === '/api/health') {
-          res.setHeader('Content-Type', 'application/json');
-          res.statusCode = 200;
-          return res.end(JSON.stringify({
-            status: 'online',
-            service: 'NexLance REST API',
-            activeProjectsCount: projectsStore.length,
-            timestamp: new Date().toISOString()
-          }));
         }
 
         next();

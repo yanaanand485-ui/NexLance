@@ -25,7 +25,7 @@ const ExploreServices = lazy(() => import('./components/client/ExploreServices')
 import './styles/components.css';
 
 const MainRouter = () => {
-  const { role, isSkillModalOpen, setIsSkillModalOpen, isSkillModalOnboarding } = useApp();
+  const { role, isSkillModalOpen, setIsSkillModalOpen, isSkillModalOnboarding, toastMessage } = useApp();
   const location = useLocation();
 
   // Dashboard Layout Wrapper
@@ -119,6 +119,34 @@ const MainRouter = () => {
         isOnboarding={isSkillModalOnboarding}
       />
       <ServiceModal />
+      {toastMessage && (
+        <div
+          role="status"
+          aria-live="polite"
+          style={{
+            position: 'fixed',
+            bottom: '1.5rem',
+            right: '1.5rem',
+            zIndex: 1200,
+            padding: '0.75rem 1.15rem',
+            borderRadius: '10px',
+            fontSize: '0.875rem',
+            fontWeight: 600,
+            color: '#FFFFFF',
+            backgroundColor:
+              toastMessage.type === 'error'
+                ? '#DC2626'
+                : toastMessage.type === 'warning'
+                  ? '#D97706'
+                  : toastMessage.type === 'info'
+                    ? '#1E40AF'
+                    : '#059669',
+            boxShadow: '0 10px 25px rgba(15, 23, 42, 0.2)'
+          }}
+        >
+          {toastMessage.message}
+        </div>
+      )}
     </div>
   );
 };

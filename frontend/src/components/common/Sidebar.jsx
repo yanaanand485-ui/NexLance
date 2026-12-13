@@ -53,24 +53,13 @@ export const Sidebar = () => {
         {/* Navigation List */}
         <ul className="sidebar-nav">
           {navItems.map((item) => {
-            const isActive =
-              currentView === item.id ||
-              (item.id === 'client-find-talent' && currentView === 'talent-discovery') ||
-              (item.id === 'client-explore-services' && currentView === 'services-marketplace') ||
-              (item.id === 'client-my-projects' && (currentView === 'post-project' || currentView === 'applications'));
+            const isActive = currentView === item.id;
             return (
               <li
                 key={item.id}
-                onClick={() => {
-                  if (item.action) {
-                    item.action();
-                  } else {
-                    navigateTo(item.id);
-                  }
-                }}
+                onClick={() => navigateTo(item.id)}
                 className={`sidebar-nav-item ${isActive ? 'active' : ''}`}
               >
-                {item.icon && item.icon}
                 <span>{item.label}</span>
               </li>
             );

@@ -13,7 +13,6 @@ import {
 import {
   setAuthSession,
   clearAuthSession,
-  setRoleState,
   setCurrentUserAccountState,
   setFreelancerProfileState,
   setClientProfileState,
@@ -29,7 +28,6 @@ import {
   addAppliedProjectId,
   selectActiveProjectsList,
   selectIsProjectsLoading,
-  selectApiStatus,
   selectSelectedProject,
   selectAppliedProjectIds
 } from '../store/slices/projectsSlice';
@@ -39,9 +37,6 @@ import {
   setAuthRoleChoiceState,
   setSkillModalOpen as setSkillModalOpenAction,
   setSkillModalOnboarding as setSkillModalOnboardingAction,
-  setServiceModalOpen as setServiceModalOpenAction,
-  setServiceModalMode as setServiceModalModeAction,
-  setSelectedServiceToEdit as setSelectedServiceToEditAction,
   openAddService,
   openEditService,
   closeService,
@@ -60,10 +55,8 @@ export const VIEW_TO_PATH = {
   'career-score': '/freelancer/career-score',
   'client-dashboard': '/client/dashboard',
   'client-find-talent': '/client/talent',
-  'talent-discovery': '/client/talent',
   'client-my-projects': '/client/projects',
-  'client-explore-services': '/client/services',
-  'services-marketplace': '/client/services'
+  'client-explore-services': '/client/services'
 };
 
 export const PATH_TO_VIEW = {
@@ -96,7 +89,6 @@ export const AppProvider = ({ children }) => {
   // 2. Projects & Proposals State (Redux projectsSlice)
   const activeProjectsList = useSelector(selectActiveProjectsList);
   const isProjectsLoading = useSelector(selectIsProjectsLoading);
-  const apiStatus = useSelector(selectApiStatus);
   const selectedProject = useSelector(selectSelectedProject);
   const appliedProjectIds = useSelector(selectAppliedProjectIds);
 
@@ -130,24 +122,6 @@ export const AppProvider = ({ children }) => {
   }, [location.pathname, role, getDefaultDashboard]);
 
   // Compatible setters wrapping Redux dispatch
-  const setRole = useCallback((value) => dispatch(setRoleState(value)), [dispatch]);
-
-  const setFreelancerProfile = useCallback(
-    (updater) => {
-      const next = typeof updater === 'function' ? updater(freelancerProfile) : updater;
-      dispatch(setFreelancerProfileState(next));
-    },
-    [dispatch, freelancerProfile]
-  );
-
-  const setClientProfile = useCallback(
-    (updater) => {
-      const next = typeof updater === 'function' ? updater(clientProfile) : updater;
-      dispatch(setClientProfileState(next));
-    },
-    [dispatch, clientProfile]
-  );
-
   const setSelectedProject = useCallback(
     (project) => dispatch(setSelectedProjectState(project)),
     [dispatch]
@@ -158,9 +132,6 @@ export const AppProvider = ({ children }) => {
   const setAuthRoleChoice = useCallback((choice) => dispatch(setAuthRoleChoiceState(choice)), [dispatch]);
   const setIsSkillModalOpen = useCallback((open) => dispatch(setSkillModalOpenAction(open)), [dispatch]);
   const setIsSkillModalOnboarding = useCallback((val) => dispatch(setSkillModalOnboardingAction(val)), [dispatch]);
-  const setIsServiceModalOpen = useCallback((open) => dispatch(setServiceModalOpenAction(open)), [dispatch]);
-  const setServiceModalMode = useCallback((mode) => dispatch(setServiceModalModeAction(mode)), [dispatch]);
-  const setSelectedServiceToEdit = useCallback((srv) => dispatch(setSelectedServiceToEditAction(srv)), [dispatch]);
 
   // Fetch initial project data via Redux async thunk
   useEffect(() => {
@@ -407,28 +378,6 @@ export const AppProvider = ({ children }) => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
       return { success: true, user: foundUser };
-    },
-    [dispatch, navigate]
-  );
-
-  const loginAs = useCallback(
-    (userRole) => {
-      const users = getStoredUsers();
-      const demoUser =
-        users.find((u) => u.role === userRole) || (userRole === 'freelancer' ? DEFAULT_USERS[0] : DEFAULT_USERS[3]);
-
-      if (demoUser) {
-        saveStoredActiveUser(demoUser);
-        dispatch(setAuthSession(demoUser));
-        if (userRole === 'freelancer') {
-          dispatch(setSkillModalOpenAction(false));
-          dispatch(setSkillModalOnboardingAction(false));
-          navigate('/freelancer/dashboard');
-        } else {
-          navigate('/client/dashboard');
-        }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
     },
     [dispatch, navigate]
   );
@@ -740,29 +689,23 @@ export const AppProvider = ({ children }) => {
   const contextValue = useMemo(
     () => ({
       role,
-      setRole,
       switchRole,
       handleFindTalent,
       handleFindWork,
       registerUser,
       loginUser,
-      loginAs,
       logout,
-      currentUserAccount,
       currentView,
       navigateTo,
       goToDashboard,
       freelancerProfile,
-      setFreelancerProfile,
       clientProfile,
-      setClientProfile,
       selectedProject,
       setSelectedProject,
       appliedProjectIds,
       submitProposal,
       activeProjectsList,
       isProjectsLoading,
-      apiStatus,
       addNewProject,
       isAuthModalOpen,
       setIsAuthModalOpen,
@@ -776,11 +719,8 @@ export const AppProvider = ({ children }) => {
       setIsSkillModalOnboarding,
       updateFreelancerSkills,
       isServiceModalOpen,
-      setIsServiceModalOpen,
       serviceModalMode,
-      setServiceModalMode,
       selectedServiceToEdit,
-      setSelectedServiceToEdit,
       openAddServiceModal,
       openEditServiceModal,
       closeServiceModal,
@@ -793,29 +733,23 @@ export const AppProvider = ({ children }) => {
     }),
     [
       role,
-      setRole,
       switchRole,
       handleFindTalent,
       handleFindWork,
       registerUser,
       loginUser,
-      loginAs,
       logout,
-      currentUserAccount,
       currentView,
       navigateTo,
       goToDashboard,
       freelancerProfile,
-      setFreelancerProfile,
       clientProfile,
-      setClientProfile,
       selectedProject,
       setSelectedProject,
       appliedProjectIds,
       submitProposal,
       activeProjectsList,
       isProjectsLoading,
-      apiStatus,
       addNewProject,
       isAuthModalOpen,
       setIsAuthModalOpen,
@@ -829,11 +763,8 @@ export const AppProvider = ({ children }) => {
       setIsSkillModalOnboarding,
       updateFreelancerSkills,
       isServiceModalOpen,
-      setIsServiceModalOpen,
       serviceModalMode,
-      setServiceModalMode,
       selectedServiceToEdit,
-      setSelectedServiceToEdit,
       openAddServiceModal,
       openEditServiceModal,
       closeServiceModal,

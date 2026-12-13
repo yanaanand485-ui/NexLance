@@ -1,5 +1,3 @@
-import { useState, useEffect, useCallback } from 'react';
-
 /**
  * DummyJSON Users API Endpoint
  */
@@ -37,65 +35,4 @@ export const transformDummyUser = (user) => {
     ],
     bio: `Experienced ${user.company?.title || 'specialist'} with expertise in modern web solutions.`
   };
-};
-
-/**
- * Fetches users using Promise chaining (.then, .catch, .finally).
- * No async/await.
- */
-export const fetchDummyJsonUsers = () => {
-  return fetch(DUMMY_JSON_USERS_URL)
-    .then((res) => {
-      if (!res.ok) {
-        throw new Error(`Failed to load users: ${res.status}`);
-      }
-      return res.json();
-    })
-    .then((data) => {
-      const users = (data.users || []).map(transformDummyUser);
-      return { success: true, users };
-    })
-    .catch((err) => {
-      console.error('API Error:', err);
-      return { success: false, error: err.message, users: [] };
-    });
-};
-
-/**
- * Reusable hook for fetching user data with .then(), .catch(), .finally()
- */
-export const useDummyJsonUsers = () => {
-  const [users, setUsers] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  const loadUsers = useCallback(() => {
-    fetch(DUMMY_JSON_USERS_URL)
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
-      })
-      .then((data) => {
-        setUsers((data.users || []).map(transformDummyUser));
-      })
-      .catch((err) => {
-        console.error('API Error:', err);
-        setError(err.message || 'Error loading users');
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  }, []);
-
-  const refetch = useCallback(() => {
-    setLoading(true);
-    setError(null);
-    loadUsers();
-  }, [loadUsers]);
-
-  useEffect(() => {
-    loadUsers();
-  }, [loadUsers]);
-
-  return { users, loading, error, refetch };
 };

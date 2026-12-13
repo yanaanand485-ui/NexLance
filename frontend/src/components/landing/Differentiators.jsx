@@ -6,13 +6,11 @@ export const Differentiators = () => {
   const { role, navigateTo, showToast, setIsAuthModalOpen, setAuthMode } = useApp();
 
   const handleCardClick = (action) => {
-    if (role === 'public') {
-      if (action === 'comparison') {
-        showToast('Sign in to view candidate comparison.', 'info');
-        setAuthMode('signup');
-        setIsAuthModalOpen(true);
-        return;
-      }
+    if (role === 'public' && action === 'client-find-talent') {
+      showToast('Sign in to view matched talent.', 'info');
+      setAuthMode('signup');
+      setIsAuthModalOpen(true);
+      return;
     }
     navigateTo(action);
   };
@@ -47,7 +45,7 @@ export const Differentiators = () => {
       title: 'Smart Match',
       icon: <Sparkles size={22} color="#1E40AF" />,
       description: 'Intelligent matching that maps your project requirements to deep skill signatures for perfect alignment.',
-      action: 'comparison',
+      action: role === 'freelancer' ? 'project-discovery' : 'client-find-talent',
       badge: '98% Alignment'
     }
   ];
