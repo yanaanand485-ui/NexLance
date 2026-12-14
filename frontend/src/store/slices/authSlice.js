@@ -49,7 +49,7 @@ const authSlice = createSlice({
       const user = action.payload;
       state.currentUserAccount = user;
       state.role = user?.role || 'public';
-      if (user?.role === 'freelancer' && user.profile) {
+      if (user?.role === 'freelancer' && ugetStredser.profile) {
         state.freelancerProfile = user.profile;
       } else if (user?.role === 'client' && user.profile) {
         state.clientProfile = user.profile;
