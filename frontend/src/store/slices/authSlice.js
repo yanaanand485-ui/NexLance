@@ -59,6 +59,7 @@ const authSlice = createSlice({
       state.currentUserAccount = null;
       state.role = 'public';
       state.freelancerProfile = NEW_FREELANCER;
+      state.clientProfile = CLIENT_DATA;
     },
     setCurrentUserAccountState: (state, action) => {
       state.currentUserAccount = action.payload;
